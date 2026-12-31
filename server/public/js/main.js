@@ -7,32 +7,6 @@
     }, 300);
 })();
 
-// Modal de vista previa de demos: carga el iframe solo al abrir, y lo limpia
-// al cerrar (para no dejar sitios externos corriendo de fondo).
-(function () {
-    var modalEl = document.getElementById('demoModal');
-    if (!modalEl || !window.bootstrap) return;
-    var frame = document.getElementById('demoModalFrame');
-    var titleEl = document.getElementById('demoModalTitle');
-    var openLink = document.getElementById('demoModalOpenLink');
-    var modal = new bootstrap.Modal(modalEl);
-
-    document.querySelectorAll('[data-demo-link]').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            var link = btn.getAttribute('data-demo-link');
-            var title = btn.getAttribute('data-demo-title') || 'Vista previa';
-            frame.src = link;
-            openLink.href = link;
-            titleEl.textContent = title;
-            modal.show();
-        });
-    });
-    modalEl.addEventListener('hidden.bs.modal', function () {
-        frame.src = '';
-    });
-})();
-
 // Nav: fondo con blur al hacer scroll + menú móvil (vanilla JS, sin jQuery).
 (function () {
     var nav = document.getElementById('msNav');
