@@ -59,7 +59,13 @@
 
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up"></i></a>
 
-    <%- include('demo-modal') %>
+    <!-- Botón directo de WhatsApp -->
+    <% if (settings.whatsapp) { %>
+    <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener" class="ms-whatsapp" aria-label="Escribir por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="ms-whatsapp__ping"></span>
+    </a>
+    <% } %>
 
     <!-- Asistente simple (guiado por botones, sin IA ni llamadas a ninguna API) -->
     <div id="msAssistant" class="ms-assistant" data-whatsapp="<%= settings.whatsapp || '' %>">
