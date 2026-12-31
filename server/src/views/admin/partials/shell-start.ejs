@@ -25,6 +25,7 @@
         <a href="/admin/cms/blog" class="<%= currentPath.startsWith('/admin/cms/blog') ? 'active' : '' %>"><i class="bi bi-newspaper me-2"></i>Blog</a>
 
         <div class="section-title">&nbsp;</div>
+        <a href="/admin/perfil" class="<%= currentPath === '/admin/perfil' ? 'active' : '' %>"><i class="bi bi-person-gear me-2"></i>Mi cuenta</a>
         <a href="/" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Ver sitio</a>
         <form action="/admin/logout" method="POST">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
