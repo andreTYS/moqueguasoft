@@ -19,6 +19,9 @@ router.use('/proyectos', require('./projects'));
 router.use('/ingresos', require('./income'));
 router.use('/gastos', require('./expenses'));
 router.use('/facturas', require('./invoices'));
+router.use('/cotizaciones', require('./quotes'));
+router.use('/suscripciones', require('./subscriptions'));
+router.use('/leads', require('./leads'));
 router.use('/mensajes', require('./messages'));
 
 module.exports = router;

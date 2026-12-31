@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/shell-start') %>
+
+<div class="table-card" style="max-width:560px;">
+    <form method="POST" action="<%= row.id ? `/admin/leads/${row.id}/editar` : '/admin/leads/nuevo' %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="mb-3">
+            <label class="form-label">Nombre *</label>
+            <input type="text" name="name" class="form-control" value="<%= row.name || '' %>" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Empresa</label>
+            <input type="text" name="company" class="form-control" value="<%= row.company || '' %>">
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Correo</label>
+                <input type="email" name="email" class="form-control" value="<%= row.email || '' %>">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="text" name="phone" class="form-control" value="<%= row.phone || '' %>">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Origen</label>
+                <input type="text" name="source" class="form-control" value="<%= row.source || '' %>" placeholder="Formulario web, referido, redes...">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Etapa</label>
+                <select name="stage" class="form-select">
+                    <% stages.forEach(s => { %><option value="<%= s %>" <%= (row.stage || 'nuevo') === s ? 'selected' : '' %>><%= s %></option><% }) %>
+                </select>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Notas</label>
+            <textarea name="notes" class="form-control" rows="3"><%= row.notes || '' %></textarea>
+        </div>
+        <button class="btn btn-ms-primary">Guardar</button>
+        <a href="/admin/leads" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>
+
+<%- include('../partials/shell-end') %>

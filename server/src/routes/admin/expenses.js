@@ -1,11 +1,23 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../../db');
+const { sendCsv } = require('../../lib/csv');
 
 router.get('/', (req, res) => {
     const rows = db.prepare('SELECT * FROM expenses ORDER BY expense_date DESC, id DESC').all();
     const total = rows.reduce((sum, r) => sum + r.amount, 0);
     res.render('admin/expenses/list', { pageTitle: 'Gastos', rows, total });
+});
+
+router.get('/export.csv', (req, res) => {
+    const rows = db.prepare('SELECT * FROM expenses ORDER BY expense_date DESC').all();
+    sendCsv(res, 'gastos.csv', [
+        { key: 'expense_date', label: 'Fecha' },
+        { key: 'category', label: 'Categoría' },
+        { key: 'concept', label: 'Concepto' },
+        { key: 'currency', label: 'Moneda' },
+        { key: 'amount', label: 'Monto' },
+    ], rows);
 });
 
 router.get('/nuevo', (req, res) => {

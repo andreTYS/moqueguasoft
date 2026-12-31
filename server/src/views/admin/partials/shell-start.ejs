@@ -4,10 +4,13 @@
         <a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>"><i class="bi bi-speedometer2 me-2"></i>Panel</a>
 
         <div class="section-title">ERP</div>
+        <a href="/admin/leads" class="<%= currentPath.startsWith('/admin/leads') ? 'active' : '' %>"><i class="bi bi-person-lines-fill me-2"></i>Leads</a>
         <a href="/admin/clientes" class="<%= currentPath.startsWith('/admin/clientes') ? 'active' : '' %>"><i class="bi bi-people me-2"></i>Clientes</a>
         <a href="/admin/proyectos" class="<%= currentPath.startsWith('/admin/proyectos') ? 'active' : '' %>"><i class="bi bi-kanban me-2"></i>Proyectos</a>
+        <a href="/admin/cotizaciones" class="<%= currentPath.startsWith('/admin/cotizaciones') ? 'active' : '' %>"><i class="bi bi-file-earmark-text me-2"></i>Cotizaciones</a>
         <a href="/admin/ingresos" class="<%= currentPath.startsWith('/admin/ingresos') ? 'active' : '' %>"><i class="bi bi-graph-up-arrow me-2"></i>Ingresos</a>
         <a href="/admin/gastos" class="<%= currentPath.startsWith('/admin/gastos') ? 'active' : '' %>"><i class="bi bi-graph-down-arrow me-2"></i>Gastos</a>
+        <a href="/admin/suscripciones" class="<%= currentPath.startsWith('/admin/suscripciones') ? 'active' : '' %>"><i class="bi bi-arrow-repeat me-2"></i>Suscripciones</a>
         <a href="/admin/facturas" class="<%= currentPath.startsWith('/admin/facturas') ? 'active' : '' %>"><i class="bi bi-receipt me-2"></i>Facturación</a>
         <a href="/admin/mensajes" class="<%= currentPath.startsWith('/admin/mensajes') ? 'active' : '' %>"><i class="bi bi-envelope me-2"></i>Mensajes</a>
 

@@ -191,6 +191,7 @@ a { text-decoration: none; color: inherit; transition: .2s; }
 .hero__dots button.active { background: var(--accent); width: 34px; }
 
 .hero__visual { position: relative; height: 420px; }
+.hero__mock-group { position: absolute; inset: 0; transition: opacity .7s ease; }
 .hero__panel {
     position: absolute; border-radius: 18px; backdrop-filter: blur(6px);
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -208,6 +209,20 @@ a { text-decoration: none; color: inherit; transition: .2s; }
 .hero__mock-bars { display: flex; align-items: flex-end; gap: 10px; height: 130px; margin-top: 18px; }
 .hero__mock-bars span { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--accent-2), var(--accent)); opacity: .9; }
 .hero__mock-line { height: 8px; border-radius: 6px; background: rgba(255,255,255,.14); margin-bottom: 10px; }
+.hero__mock-invoice-row { display: flex; justify-content: space-between; font-size: .8rem; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.hero__mock-invoice-row span { color: var(--muted-light); }
+.hero__mock-invoice-total { display: flex; justify-content: space-between; font-weight: 700; padding-top: 16px; font-size: .95rem; }
+.hero__mock-flow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; }
+.hero__mock-flow-node {
+    width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); font-size: 1.1rem;
+}
+.hero__mock-flow-node--accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); border-color: transparent; }
+.hero__mock-flow-arrow { width: 26px; height: 2px; background: rgba(255,255,255,.25); position: relative; }
+.hero__mock-flow-arrow::after {
+    content: ''; position: absolute; right: -1px; top: -3px;
+    border-left: 6px solid rgba(255,255,255,.25); border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
 .hero__stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; }
 .hero__stat-label { font-size: .78rem; color: var(--muted-light); }
 .hero__badge { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 600; color: #bff7d8; }

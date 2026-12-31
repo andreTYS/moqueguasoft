@@ -1,10 +1,22 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../../db');
+const { sendCsv } = require('../../lib/csv');
 
 router.get('/', (req, res) => {
     const clients = db.prepare('SELECT * FROM clients ORDER BY name').all();
     res.render('admin/clients/list', { pageTitle: 'Clientes', clients });
+});
+
+router.get('/export.csv', (req, res) => {
+    const clients = db.prepare('SELECT * FROM clients ORDER BY name').all();
+    sendCsv(res, 'clientes.csv', [
+        { key: 'name', label: 'Nombre' },
+        { key: 'company', label: 'Empresa' },
+        { key: 'email', label: 'Correo' },
+        { key: 'phone', label: 'Teléfono' },
+        { key: 'address', label: 'Dirección' },
+    ], clients);
 });
 
 router.get('/nuevo', (req, res) => {

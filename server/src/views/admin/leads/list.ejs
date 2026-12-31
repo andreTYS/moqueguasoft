@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<%- include('../partials/shell-start') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted"><%= total %> lead(s)</span>
+    <div class="d-flex gap-2">
+        <a href="/admin/leads/export.csv" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Exportar CSV</a>
+        <a href="/admin/leads/nuevo" class="btn btn-ms-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo lead</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <% const stageLabels = { nuevo: 'Nuevo', contactado: 'Contactado', propuesta: 'Propuesta enviada', ganado: 'Ganado', perdido: 'Perdido' }; %>
+    <% stages.forEach(stage => { %>
+    <div class="col-lg">
+        <div class="table-card" style="min-height:120px;">
+            <h6 class="mb-3 d-flex justify-content-between">
+                <%= stageLabels[stage] %>
+                <span class="badge bg-secondary text-dark"><%= byStage[stage].length %></span>
+            </h6>
+            <% byStage[stage].forEach(l => { const fid = `lead-form-${l.id}`; %>
+            <div class="border rounded p-2 mb-2">
+                <form id="<%= fid %>" method="POST" action="/admin/leads/<%= l.id %>/etapa">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                </form>
+                <div class="fw-semibold small"><%= l.name %></div>
+                <% if (l.company) { %><div class="text-muted small"><%= l.company %></div><% } %>
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <select form="<%= fid %>" name="stage" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
+                        <% stages.forEach(s => { %><option value="<%= s %>" <%= s === stage ? 'selected' : '' %>><%= stageLabels[s] %></option><% }) %>
+                    </select>
+                    <div>
+                        <a href="/admin/leads/<%= l.id %>/editar" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                        <form action="/admin/leads/<%= l.id %>/eliminar" method="POST" class="d-inline" onsubmit="return confirm('¿Eliminar este lead?');">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+            <% if (!byStage[stage].length) { %><p class="text-muted small text-center mb-0">Sin leads aquí.</p><% } %>
+        </div>
+    </div>
+    <% }) %>
+</div>
+
+<%- include('../partials/shell-end') %>

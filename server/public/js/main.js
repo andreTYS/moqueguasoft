@@ -7,6 +7,32 @@
     }, 300);
 })();
 
+// Modal de vista previa de demos: carga el iframe solo al abrir, y lo limpia
+// al cerrar (para no dejar sitios externos corriendo de fondo).
+(function () {
+    var modalEl = document.getElementById('demoModal');
+    if (!modalEl || !window.bootstrap) return;
+    var frame = document.getElementById('demoModalFrame');
+    var titleEl = document.getElementById('demoModalTitle');
+    var openLink = document.getElementById('demoModalOpenLink');
+    var modal = new bootstrap.Modal(modalEl);
+
+    document.querySelectorAll('[data-demo-link]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var link = btn.getAttribute('data-demo-link');
+            var title = btn.getAttribute('data-demo-title') || 'Vista previa';
+            frame.src = link;
+            openLink.href = link;
+            titleEl.textContent = title;
+            modal.show();
+        });
+    });
+    modalEl.addEventListener('hidden.bs.modal', function () {
+        frame.src = '';
+    });
+})();
+
 // Nav: fondo con blur al hacer scroll + menú móvil (vanilla JS, sin jQuery).
 (function () {
     var nav = document.getElementById('msNav');
@@ -29,12 +55,14 @@
     }
 })();
 
-// Hero: si hay más de un slide activo, va alternando título/subtítulo con fundido.
+// Hero: si hay más de un slide activo, va alternando título/subtítulo (y el
+// mockup visual correspondiente) con fundido.
 (function () {
     var root = document.getElementById('heroSlides');
     if (!root) return;
     var slides = Array.prototype.slice.call(root.querySelectorAll('.hero__slide'));
     var dots = Array.prototype.slice.call(document.querySelectorAll('#heroDots button'));
+    var mockGroups = Array.prototype.slice.call(document.querySelectorAll('#heroVisual .hero__mock-group'));
     if (slides.length < 2) return;
 
     var current = 0;
@@ -44,6 +72,10 @@
             s.style.position = idx === i ? 'relative' : 'absolute';
             s.style.pointerEvents = idx === i ? 'auto' : 'none';
         });
+        if (mockGroups.length) {
+            var mi = i % mockGroups.length;
+            mockGroups.forEach(function (g, idx) { g.style.opacity = idx === mi ? '1' : '0'; });
+        }
         dots.forEach(function (d, idx) { d.classList.toggle('active', idx === i); });
         current = i;
     }
