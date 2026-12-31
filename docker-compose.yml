@@ -1,0 +1,50 @@
+# Despliegue con Docker + Traefik.
+#
+# Ajusta antes de levantar:
+#   - El nombre de la red "traefik" (si tu stack de Traefik usa otro nombre).
+#   - El nombre del certresolver en las labels (ej. "letsencrypt") para que
+#     coincida con el configurado en tu Traefik.
+#   - El dominio en la regla Host(...).
+#
+# Uso:
+#   cp .env.example .env   (y edítalo)
+#   docker compose build
+#   docker compose run --rm app \
+#     -e ADMIN_NAME="Tu Nombre" -e ADMIN_EMAIL="administracion@moqueguasoft.com" -e ADMIN_PASSWORD="clave-segura" \
+#     npm run setup
+#   docker compose up -d
+
+services:
+  app:
+    build:
+      context: ./server
+    container_name: moqueguasoft
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      NODE_ENV: production
+      SESSION_SECRET: ${SESSION_SECRET}
+      SITE_NAME: Moquegua Soft
+      DB_FILE: data/moqueguasoft.db
+    volumes:
+      - moqueguasoft_data:/app/data
+      - moqueguasoft_uploads:/app/public/uploads
+    networks:
+      - traefik
+      - default
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.moqueguasoft.rule=Host(`moqueguasoft.com`) || Host(`www.moqueguasoft.com`)
+      - traefik.http.routers.moqueguasoft.entrypoints=websecure
+      - traefik.http.routers.moqueguasoft.tls=true
+      - traefik.http.routers.moqueguasoft.tls.certresolver=letsencrypt
+      - traefik.http.services.moqueguasoft.loadbalancer.server.port=3000
+
+networks:
+  traefik:
+    external: true
+
+volumes:
+  moqueguasoft_data:
+  moqueguasoft_uploads:
