@@ -7,6 +7,43 @@
     }, 300);
 })();
 
+// Barra de progreso de scroll, fija en la parte superior.
+(function () {
+    var bar = document.getElementById('scrollProgress');
+    if (!bar) return;
+    var onScroll = function () {
+        var h = document.documentElement;
+        var scrolled = h.scrollTop;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
+
+// Inclinación 3D sutil del mockup del hero, siguiendo el cursor (solo con
+// mouse real y si el usuario no pidió reducir animaciones).
+(function () {
+    var visual = document.getElementById('heroVisual');
+    if (!visual) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    visual.style.transformStyle = 'preserve-3d';
+    visual.style.transition = 'transform .25s ease';
+    visual.style.willChange = 'transform';
+
+    visual.addEventListener('mousemove', function (e) {
+        var rect = visual.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        visual.style.transform = 'perspective(1200px) rotateY(' + (x * 10) + 'deg) rotateX(' + (y * -10) + 'deg)';
+    });
+    visual.addEventListener('mouseleave', function () {
+        visual.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
+    });
+})();
+
 // Nav: fondo con blur al hacer scroll + menú móvil (vanilla JS, sin jQuery).
 (function () {
     var nav = document.getElementById('msNav');

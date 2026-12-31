@@ -519,6 +519,16 @@ a { text-decoration: none; color: inherit; transition: .2s; }
 .reveal--scale { transform: scale(.92); }
 .reveal--scale.is-visible { transform: scale(1); }
 
+/*** Barra de progreso de scroll ***/
+.scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+    z-index: 1200;
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-progress { display: none; }
+}
+
 /*** Botón flotante de WhatsApp ***/
 .ms-whatsapp {
     position: fixed; left: 22px; bottom: 22px; z-index: 999;

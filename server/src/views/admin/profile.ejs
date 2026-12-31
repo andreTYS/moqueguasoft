@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<%- include('partials/shell-start') %>
+
+<div class="table-card" style="max-width:480px;">
+    <% if (error) { %><div class="alert alert-danger py-2"><%= error %></div><% } %>
+    <% if (success) { %><div class="alert alert-success py-2"><%= success %></div><% } %>
+    <p class="text-muted small mb-4">Sesión iniciada como <strong><%= currentUser.name %></strong> (<%= currentUser.email %>)</p>
+    <form method="POST" action="/admin/perfil">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="mb-3">
+            <label class="form-label">Contraseña actual</label>
+            <input type="password" name="current_password" class="form-control" required autocomplete="current-password">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nueva contraseña</label>
+            <input type="password" name="new_password" class="form-control" required minlength="8" autocomplete="new-password">
+            <div class="form-text">Mínimo 8 caracteres.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Confirmar nueva contraseña</label>
+            <input type="password" name="confirm_password" class="form-control" required minlength="8" autocomplete="new-password">
+        </div>
+        <button class="btn btn-ms-primary">Cambiar contraseña</button>
+    </form>
+</div>
+
+<%- include('partials/shell-end') %>

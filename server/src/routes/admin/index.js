@@ -23,5 +23,6 @@ router.use('/cotizaciones', require('./quotes'));
 router.use('/suscripciones', require('./subscriptions'));
 router.use('/leads', require('./leads'));
 router.use('/mensajes', require('./messages'));
+router.use('/perfil', require('./profile'));
 
 module.exports = router;
