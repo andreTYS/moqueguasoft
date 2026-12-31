@@ -1,8 +1,8 @@
 const PDFDocument = require('pdfkit');
 
-function renderInvoicePdf(res, { invoice, client, project, settings }) {
+function renderDocumentPdf(res, { docLabel, record, client, project, settings, extraLines = [] }) {
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `inline; filename="${invoice.number}.pdf"`);
+    res.setHeader('Content-Disposition', `inline; filename="${record.number}.pdf"`);
 
     const doc = new PDFDocument({ margin: 50, size: 'A4' });
     doc.pipe(res);
@@ -14,9 +14,10 @@ function renderInvoicePdf(res, { invoice, client, project, settings }) {
         .text(settings.email || '');
 
     doc.moveDown(1.5);
-    doc.fillColor('#0a2a52').fontSize(16).text(`Comprobante ${invoice.number}`, { align: 'right' });
-    doc.fillColor('#6c7a89').fontSize(10).text(`Fecha de emisión: ${invoice.issue_date}`, { align: 'right' });
-    doc.text(`Estado: ${invoice.status}`, { align: 'right' });
+    doc.fillColor('#0a2a52').fontSize(16).text(`${docLabel} ${record.number}`, { align: 'right' });
+    doc.fillColor('#6c7a89').fontSize(10).text(`Fecha de emisión: ${record.issue_date}`, { align: 'right' });
+    doc.text(`Estado: ${record.status}`, { align: 'right' });
+    extraLines.forEach(line => doc.text(line, { align: 'right' }));
 
     doc.moveDown(1.5);
     doc.strokeColor('#e2e6ea').moveTo(50, doc.y).lineTo(545, doc.y).stroke();
@@ -48,21 +49,30 @@ function renderInvoicePdf(res, { invoice, client, project, settings }) {
     doc.moveDown(0.5);
 
     const rowY = doc.y;
-    doc.fillColor('#333').fontSize(11).text(invoice.concept, 50, rowY, { width: 350 });
-    doc.fillColor('#333').fontSize(11).text(`${invoice.currency} ${invoice.amount.toFixed(2)}`, 420, rowY, { width: 125, align: 'right' });
+    doc.fillColor('#333').fontSize(11).text(record.concept, 50, rowY, { width: 350 });
+    doc.fillColor('#333').fontSize(11).text(`${record.currency} ${record.amount.toFixed(2)}`, 420, rowY, { width: 125, align: 'right' });
 
     doc.moveDown(1.5);
     doc.strokeColor('#e2e6ea').moveTo(50, doc.y).lineTo(545, doc.y).stroke();
     doc.moveDown(0.5);
 
     doc.fillColor('#0a2a52').fontSize(13)
-        .text(`Total: ${invoice.currency} ${invoice.amount.toFixed(2)}`, { align: 'right' });
+        .text(`Total: ${record.currency} ${record.amount.toFixed(2)}`, { align: 'right' });
 
     doc.moveDown(3);
     doc.fillColor('#6c7a89').fontSize(9)
-        .text('Este comprobante fue generado automáticamente por el panel administrativo de Moquegua Soft.', { align: 'center' });
+        .text(`Este documento fue generado automáticamente por el panel administrativo de ${settings.site_name || 'Moquegua Soft'}.`, { align: 'center' });
 
     doc.end();
 }
 
-module.exports = { renderInvoicePdf };
+function renderInvoicePdf(res, { invoice, client, project, settings }) {
+    renderDocumentPdf(res, { docLabel: 'Comprobante', record: invoice, client, project, settings });
+}
+
+function renderQuotePdf(res, { quote, client, project, settings }) {
+    const extraLines = quote.valid_until ? [`Válida hasta: ${quote.valid_until}`] : [];
+    renderDocumentPdf(res, { docLabel: 'Cotización', record: quote, client, project, settings, extraLines });
+}
+
+module.exports = { renderInvoicePdf, renderQuotePdf };

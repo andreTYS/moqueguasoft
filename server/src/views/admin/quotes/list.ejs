@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<%- include('../partials/shell-start') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted"><%= rows.length %> cotización(es)</span>
+    <div class="d-flex gap-2">
+        <a href="/admin/cotizaciones/export.csv" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Exportar CSV</a>
+        <a href="/admin/cotizaciones/nueva" class="btn btn-ms-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Nueva cotización</a>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>N°</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class="text-end">Monto</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+                <% rows.forEach(r => { const fid = `q-form-${r.id}`; %>
+                <tr>
+                    <td><%= r.number %></td>
+                    <td><%= r.issue_date %></td>
+                    <td><%= r.client_name || '—' %></td>
+                    <td><%= r.concept %></td>
+                    <td class="text-end"><%= r.currency %> <%= r.amount.toFixed(2) %></td>
+                    <td>
+                        <form id="<%= fid %>" method="POST" action="/admin/cotizaciones/<%= r.id %>/estado" class="d-inline">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        </form>
+                        <select form="<%= fid %>" name="status" class="form-select form-select-sm" onchange="this.form.submit()" style="width:auto; display:inline-block;" <%= r.income_id ? 'disabled' : '' %>>
+                            <option value="enviada" <%= r.status === 'enviada' ? 'selected' : '' %>>Enviada</option>
+                            <option value="aceptada" <%= r.status === 'aceptada' ? 'selected' : '' %>>Aceptada</option>
+                            <option value="rechazada" <%= r.status === 'rechazada' ? 'selected' : '' %>>Rechazada</option>
+                        </select>
+                    </td>
+                    <td class="text-end" style="white-space:nowrap;">
+                        <a href="/admin/cotizaciones/<%= r.id %>/pdf" target="_blank" class="btn btn-sm btn-outline-secondary" title="PDF"><i class="bi bi-file-earmark-pdf"></i></a>
+                        <% if (!r.income_id) { %>
+                        <form action="/admin/cotizaciones/<%= r.id %>/convertir" method="POST" class="d-inline" onsubmit="return confirm('¿Convertir esta cotización en un ingreso?');">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button class="btn btn-sm btn-outline-success" title="Convertir en ingreso"><i class="bi bi-arrow-right-circle"></i></button>
+                        </form>
+                        <% } %>
+                        <form action="/admin/cotizaciones/<%= r.id %>/eliminar" method="POST" class="d-inline" onsubmit="return confirm('¿Eliminar esta cotización?');">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+                <% if (!rows.length) { %><tr><td colspan="7" class="text-center text-muted py-4">Aún no hay cotizaciones.</td></tr><% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/shell-end') %>

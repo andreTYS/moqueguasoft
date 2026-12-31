@@ -3,7 +3,10 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <span class="text-muted"><%= clients.length %> cliente(s)</span>
-    <a href="/admin/clientes/nuevo" class="btn btn-ms-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo cliente</a>
+    <div class="d-flex gap-2">
+        <a href="/admin/clientes/export.csv" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Exportar CSV</a>
+        <a href="/admin/clientes/nuevo" class="btn btn-ms-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Nuevo cliente</a>
+    </div>
 </div>
 
 <div class="table-card">

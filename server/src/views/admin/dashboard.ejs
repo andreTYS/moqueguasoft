@@ -29,6 +29,30 @@
 </div>
 
 <div class="row g-3 mb-4">
+    <div class="col-md-4 col-6">
+        <div class="stat-card">
+            <div class="text-muted small">Cotizaciones por responder</div>
+            <div class="value"><%= pendingQuotes %></div>
+            <a href="/admin/cotizaciones" class="small">Ver cotizaciones →</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-6">
+        <div class="stat-card">
+            <div class="text-muted small">Suscripciones por cobrar este mes</div>
+            <div class="value" style="color: <%= overdueSubscriptions > 0 ? '#c9941a' : 'var(--ms-primary)' %>"><%= overdueSubscriptions %></div>
+            <a href="/admin/suscripciones" class="small">Ver suscripciones →</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-6">
+        <div class="stat-card">
+            <div class="text-muted small">Leads activos</div>
+            <div class="value"><%= activeLeads %></div>
+            <a href="/admin/leads" class="small">Ver leads →</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
     <div class="col-md-6">
         <div class="table-card">
             <h6 class="mb-3">Ingresos vs. gastos (últimos meses)</h6>
@@ -41,7 +65,9 @@
             <p class="mb-2"><i class="bi bi-people me-2 text-primary"></i><%= clientsCount %> clientes registrados</p>
             <p class="mb-2"><i class="bi bi-kanban me-2 text-primary"></i><%= projectsCount %> proyectos</p>
             <a href="/admin/ingresos/nuevo" class="btn btn-ms-primary btn-sm me-2 mt-2">+ Nuevo ingreso</a>
-            <a href="/admin/gastos/nuevo" class="btn btn-outline-secondary btn-sm mt-2">+ Nuevo gasto</a>
+            <a href="/admin/gastos/nuevo" class="btn btn-outline-secondary btn-sm mt-2 me-2">+ Nuevo gasto</a>
+            <a href="/admin/cotizaciones/nueva" class="btn btn-outline-secondary btn-sm mt-2 me-2">+ Cotización</a>
+            <a href="/admin/leads/nuevo" class="btn btn-outline-secondary btn-sm mt-2">+ Lead</a>
         </div>
     </div>
 </div>

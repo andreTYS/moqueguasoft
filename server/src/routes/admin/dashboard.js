@@ -8,6 +8,12 @@ router.get('/', (req, res) => {
     const clientsCount = db.prepare('SELECT COUNT(*) AS c FROM clients').get().c;
     const projectsCount = db.prepare('SELECT COUNT(*) AS c FROM projects').get().c;
     const unreadMessages = db.prepare('SELECT COUNT(*) AS c FROM contact_messages WHERE read = 0').get().c;
+    const pendingQuotes = db.prepare("SELECT COUNT(*) AS c FROM quotes WHERE status = 'enviada'").get().c;
+    const activeLeads = db.prepare("SELECT COUNT(*) AS c FROM leads WHERE stage NOT IN ('ganado','perdido')").get().c;
+    const period = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; })();
+    const overdueSubscriptions = db.prepare(
+        "SELECT COUNT(*) AS c FROM subscriptions WHERE status = 'activa' AND (last_paid_period IS NULL OR last_paid_period < ?)"
+    ).get(period).c;
 
     const monthly = db.prepare(`
         SELECT strftime('%Y-%m', income_date) AS ym, SUM(amount) AS total
@@ -32,6 +38,7 @@ router.get('/', (req, res) => {
         pageTitle: 'Panel',
         totalIncome, totalExpenses, balance: totalIncome - totalExpenses,
         clientsCount, projectsCount, unreadMessages,
+        pendingQuotes, activeLeads, overdueSubscriptions,
         monthly, monthlyExpenses, recentIncome,
     });
 });

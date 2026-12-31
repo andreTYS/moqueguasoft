@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../../db');
+const { sendCsv } = require('../../lib/csv');
 
 router.get('/', (req, res) => {
     const rows = db.prepare(`
@@ -12,6 +13,25 @@ router.get('/', (req, res) => {
     `).all();
     const total = rows.reduce((sum, r) => sum + r.amount, 0);
     res.render('admin/income/list', { pageTitle: 'Ingresos', rows, total });
+});
+
+router.get('/export.csv', (req, res) => {
+    const rows = db.prepare(`
+        SELECT income.*, clients.name AS client_name, projects.name AS project_name
+        FROM income
+        LEFT JOIN clients ON clients.id = income.client_id
+        LEFT JOIN projects ON projects.id = income.project_id
+        ORDER BY income.income_date DESC
+    `).all();
+    sendCsv(res, 'ingresos.csv', [
+        { key: 'income_date', label: 'Fecha' },
+        { key: 'concept', label: 'Concepto' },
+        { key: 'client_name', label: 'Cliente' },
+        { key: 'project_name', label: 'Proyecto' },
+        { key: 'method', label: 'Método' },
+        { key: 'currency', label: 'Moneda' },
+        { key: 'amount', label: 'Monto' },
+    ], rows);
 });
 
 router.get('/nuevo', (req, res) => {

@@ -19,6 +19,16 @@
                 <div class="work-card__body">
                     <h3><%= p.title %></h3>
                     <% if (p.description) { %><p><%= p.description %></p><% } %>
+                    <% if (p.link) { %>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-demo-link="<%= p.link %>" data-demo-title="<%= p.title %>">
+                            Ver demo <i class="fas fa-eye"></i>
+                        </button>
+                        <a href="<%= p.link %>" target="_blank" rel="noopener" class="btn-pill btn-pill--ghost btn-pill--sm" title="Abrir en nueva pestaña">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <% } %>
                 </div>
             </div>
             <% }) %>

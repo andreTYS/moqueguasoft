@@ -9,9 +9,9 @@ function seedSettings() {
         site_name: 'Moquegua Soft',
         tagline: 'Ayudamos a hacer crecer tu negocio con tecnología',
         address: 'San Antonio, Moquegua - Perú',
-        phone: '+51 953 000 000',
-        whatsapp: '51953000000',
-        email: 'contacto@moqueguasoft.com',
+        phone: '+51 910 561 256',
+        whatsapp: '51910561256',
+        email: 'administracion@moqueguasoft.com',
         facebook: '',
         twitter: '',
         instagram: '',
@@ -44,7 +44,8 @@ function seedHeroSlides() {
     if (count('hero_slides') > 0) return;
     const insert = db.prepare('INSERT INTO hero_slides (title, subtitle, image, sort_order) VALUES (?, ?, ?, ?)');
     insert.run('Software a la medida de tu negocio', 'Desarrollo web, ERP y CMS para empresas de Moquegua y todo el Perú', '/img/carousel-1.svg', 1);
-    insert.run('Gestiona tus ingresos y tu plataforma en un solo lugar', 'Mini ERP con panel de administración, clientes, proyectos y facturación simple', '/img/carousel-2.svg', 2);
+    insert.run('Gestiona tus ingresos y tu plataforma en un solo lugar', 'Cotizaciones, facturación, suscripciones y leads en un mismo panel', '/img/carousel-2.svg', 2);
+    insert.run('Automatiza las tareas repetitivas de tu negocio', 'Conectamos tus herramientas para ahorrarte horas cada semana', '/img/carousel-2.svg', 3);
 }
 
 function seedServices() {
@@ -54,6 +55,7 @@ function seedServices() {
         ['Desarrollo Web', 'Sitios y landing pages rápidas, responsivas y optimizadas para buscadores.', 'fas fa-laptop-code'],
         ['CMS y Gestión de Contenido', 'Edita textos e imágenes de tu web sin tocar código, desde un panel simple.', 'fas fa-edit'],
         ['Software a Medida', 'Sistemas hechos a tu proceso: desde un formulario hasta una plataforma completa.', 'fas fa-code'],
+        ['Automatización de Procesos', 'Conectamos tus herramientas y automatizamos tareas repetitivas: notificaciones, reportes, cobros y más.', 'fas fa-robot'],
         ['Seguridad Informática', 'Buenas prácticas, copias de seguridad y protección de tus datos y accesos.', 'fas fa-shield-alt'],
         ['Consultoría TI', 'Te ayudamos a elegir e implementar la tecnología correcta para tu negocio.', 'fas fa-users-cog'],
     ];

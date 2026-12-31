@@ -30,23 +30,67 @@
                 <% } %>
             </div>
 
-            <div class="hero__visual d-none d-lg-block">
-                <div class="hero__panel hero__panel--main">
-                    <div class="hero__mock-dots"><span></span><span></span><span></span></div>
-                    <div class="hero__mock-line" style="width:70%"></div>
-                    <div class="hero__mock-line" style="width:45%"></div>
-                    <div class="hero__mock-bars">
-                        <span style="height:40%"></span><span style="height:70%"></span><span style="height:55%"></span>
-                        <span style="height:90%"></span><span style="height:35%"></span><span style="height:65%"></span>
+            <div class="hero__visual d-none d-lg-block" id="heroVisual">
+                <div class="hero__mock-group" data-mock="0" style="opacity:1;">
+                    <div class="hero__panel hero__panel--main">
+                        <div class="hero__mock-dots"><span></span><span></span><span></span></div>
+                        <div class="hero__mock-line" style="width:70%"></div>
+                        <div class="hero__mock-line" style="width:45%"></div>
+                        <div class="hero__mock-bars">
+                            <span style="height:40%"></span><span style="height:70%"></span><span style="height:55%"></span>
+                            <span style="height:90%"></span><span style="height:35%"></span><span style="height:65%"></span>
+                        </div>
+                    </div>
+                    <div class="hero__panel hero__panel--float1">
+                        <div class="hero__stat-label mb-1"><i class="fas fa-arrow-trend-up me-1"></i> Ingresos del mes</div>
+                        <div class="hero__stat-value">+S/ 4,010</div>
+                    </div>
+                    <div class="hero__panel hero__panel--float2">
+                        <div class="hero__stat-label mb-1"><i class="fas fa-code me-1"></i> CMS + ERP</div>
+                        <div class="hero__stat-value" style="font-size:1.05rem;">Un solo panel</div>
                     </div>
                 </div>
-                <div class="hero__panel hero__panel--float1">
-                    <div class="hero__stat-label mb-1"><i class="fas fa-arrow-trend-up me-1"></i> Ingresos del mes</div>
-                    <div class="hero__stat-value">+S/ 4,010</div>
+
+                <div class="hero__mock-group" data-mock="1" style="opacity:0;">
+                    <div class="hero__panel hero__panel--main">
+                        <div class="hero__mock-dots"><span></span><span></span><span></span></div>
+                        <div class="hero__mock-line" style="width:55%"></div>
+                        <div class="hero__mock-invoice-row"><span>Sitio web institucional</span><strong>S/ 2,500.00</strong></div>
+                        <div class="hero__mock-invoice-row"><span>Mantenimiento mensual</span><strong>S/ 150.00</strong></div>
+                        <div class="hero__mock-invoice-row"><span>Hosting + dominio</span><strong>S/ 90.00</strong></div>
+                        <div class="hero__mock-invoice-total">Total <strong>S/ 2,740.00</strong></div>
+                    </div>
+                    <div class="hero__panel hero__panel--float1">
+                        <div class="hero__stat-label mb-1"><i class="fas fa-circle-check me-1"></i> Cotización aceptada</div>
+                        <div class="hero__stat-value" style="font-size:1.05rem;">Convertida a ingreso</div>
+                    </div>
+                    <div class="hero__panel hero__panel--float2">
+                        <div class="hero__stat-label mb-1"><i class="fas fa-file-invoice me-1"></i> Facturación</div>
+                        <div class="hero__stat-value" style="font-size:1.05rem;">PDF automático</div>
+                    </div>
                 </div>
-                <div class="hero__panel hero__panel--float2">
-                    <div class="hero__stat-label mb-1"><i class="fas fa-code me-1"></i> CMS + ERP</div>
-                    <div class="hero__stat-value" style="font-size:1.05rem;">Un solo panel</div>
+
+                <div class="hero__mock-group" data-mock="2" style="opacity:0;">
+                    <div class="hero__panel hero__panel--main">
+                        <div class="hero__mock-dots"><span></span><span></span><span></span></div>
+                        <div class="hero__mock-flow">
+                            <div class="hero__mock-flow-node"><i class="fas fa-envelope"></i></div>
+                            <div class="hero__mock-flow-arrow"></div>
+                            <div class="hero__mock-flow-node hero__mock-flow-node--accent"><i class="fas fa-bolt"></i></div>
+                            <div class="hero__mock-flow-arrow"></div>
+                            <div class="hero__mock-flow-node"><i class="fas fa-check"></i></div>
+                        </div>
+                        <div class="hero__mock-line" style="width:80%; margin-top:22px;"></div>
+                        <div class="hero__mock-line" style="width:50%"></div>
+                    </div>
+                    <div class="hero__panel hero__panel--float1">
+                        <div class="hero__stat-label mb-1"><i class="fas fa-robot me-1"></i> Automatizaciones activas</div>
+                        <div class="hero__stat-value">3</div>
+                    </div>
+                    <div class="hero__panel hero__panel--float2">
+                        <div class="hero__stat-label mb-1"><i class="fas fa-clock me-1"></i> Ahorro estimado</div>
+                        <div class="hero__stat-value" style="font-size:1.05rem;">~5h / semana</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -130,6 +174,16 @@
                 <div class="work-card__body">
                     <h3><%= p.title %></h3>
                     <% if (p.description) { %><p><%= p.description %></p><% } %>
+                    <% if (p.link) { %>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="button" class="btn-pill btn-pill--ghost btn-pill--sm" data-demo-link="<%= p.link %>" data-demo-title="<%= p.title %>">
+                            Ver demo <i class="fas fa-eye"></i>
+                        </button>
+                        <a href="<%= p.link %>" target="_blank" rel="noopener" class="btn-pill btn-pill--ghost btn-pill--sm" title="Abrir en nueva pestaña">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <% } %>
                 </div>
             </div>
             <% }) %>
