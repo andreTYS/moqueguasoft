@@ -61,11 +61,28 @@
 
     <%- include('demo-modal') %>
 
+    <!-- Asistente simple (guiado por botones, sin IA ni llamadas a ninguna API) -->
+    <div id="msAssistant" class="ms-assistant" data-whatsapp="<%= settings.whatsapp || '' %>">
+        <div class="ms-assistant__panel" id="msAssistantPanel" hidden>
+            <div class="ms-assistant__header">
+                <div class="ms-assistant__header-title"><i class="fas fa-robot"></i> Asistente Moquegua Soft</div>
+                <button type="button" id="msAssistantClose" aria-label="Cerrar asistente"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="ms-assistant__body" id="msAssistantBody"></div>
+            <div class="ms-assistant__options" id="msAssistantOptions"></div>
+        </div>
+        <button type="button" id="msAssistantToggle" class="ms-assistant__toggle" aria-label="Abrir asistente">
+            <i class="fas fa-comment-dots"></i>
+            <span class="ms-assistant__ping"></span>
+        </button>
+    </div>
+
     <script src="/js/jquery.min.js"></script>
     <script src="/js/bootstrap.bundle.min.js"></script>
     <script src="/lib/easing/easing.min.js"></script>
     <script src="/lib/waypoints/waypoints.min.js"></script>
     <script src="/js/main.js"></script>
+    <script src="/js/assistant.js"></script>
 </body>
 
 </html>

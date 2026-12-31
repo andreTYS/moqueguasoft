@@ -109,6 +109,18 @@
     </div>
 </div>
 
+<!-- Franja animada de servicios -->
+<div class="marquee">
+    <div class="marquee__track">
+        <% const marqueeItems = ['Desarrollo Web', 'Sistemas ERP', 'CMS a Medida', 'Automatización de Procesos', 'Aplicaciones Móviles', 'Consultoría TI', 'Seguridad Informática']; %>
+        <% for (let pass = 0; pass < 2; pass++) { %>
+            <% marqueeItems.forEach((item) => { %>
+            <span class="marquee__item"><i class="fas fa-circle" style="font-size:.4rem;"></i> <%= item %></span>
+            <% }) %>
+        <% } %>
+    </div>
+</div>
+
 <!-- About -->
 <section class="section">
     <div class="container">
