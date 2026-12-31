@@ -30,7 +30,7 @@
                 <% if (media.isUploaded(t.photo)) { %>
                     <div class="avatar"><img src="<%= t.photo %>" alt="<%= t.name %>"></div>
                 <% } else { %>
-                    <div class="avatar" style="background:<%- media.gradientFor(t.name) %>"><%= media.initials(t.name) %></div>
+                    <div class="avatar" style="background:<%- media.gradientFor(t.name + ':' + t.id) %>"><%= media.initials(t.name) %></div>
                 <% } %>
                 <h3><%= t.name %></h3>
                 <div class="role"><%= t.role %></div>

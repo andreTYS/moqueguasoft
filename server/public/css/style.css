@@ -4,6 +4,23 @@
   degradados suaves, tarjetas asimétricas, sin plantilla genérica.
 */
 
+/* Tipografía empaquetada localmente (sin depender de Google Fonts) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/inter-var.woff2') format('woff2-variations'), url('/fonts/inter-var.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('/fonts/space-grotesk-var.woff2') format('woff2-variations'), url('/fonts/space-grotesk-var.woff2') format('woff2');
+}
+
 :root {
     /* Azul profundo: secciones oscuras (hero, footer, CTA) */
     --ink: #0a2a52;
