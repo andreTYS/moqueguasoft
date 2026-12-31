@@ -169,7 +169,26 @@ a { text-decoration: none; color: inherit; transition: .2s; }
     position: relative; overflow: hidden;
     background: var(--ink);
     padding: 150px 0 100px;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
 }
+@media (max-width: 991.98px) {
+    .hero { min-height: 0; padding: 130px 0 70px; }
+}
+.hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(10,42,82,.5), rgba(29,95,191,.35), rgba(31,169,113,.3), rgba(10,42,82,.5));
+    background-size: 300% 300%;
+    animation: heroGradientShift 18s ease-in-out infinite;
+    mix-blend-mode: overlay;
+}
+@keyframes heroGradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 .hero__photo {
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     opacity: .28; mix-blend-mode: luminosity;
@@ -246,6 +265,32 @@ a { text-decoration: none; color: inherit; transition: .2s; }
 .hero__badge i { color: #4ade80; }
 
 @media (max-width: 991.98px) { .hero__visual { height: 300px; margin-top: 10px; } .hero__panel--main { padding: 16px; } }
+
+/*** Marquee de servicios (franja animada bajo el hero) ***/
+.marquee {
+    position: relative; z-index: 2;
+    background: var(--ink-2);
+    overflow: hidden;
+    padding: 14px 0;
+    margin-top: 40px;
+}
+.marquee__track {
+    display: flex; width: max-content;
+    animation: marqueeScroll 32s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--muted-light); font-weight: 600; font-size: .95rem;
+    white-space: nowrap; padding: 0 28px;
+}
+.marquee__item i { color: var(--accent); }
+.marquee__item .dot { color: rgba(255,255,255,.25); }
+@keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 
 /*** Stats flotantes ***/
 .stats-strip {
@@ -466,4 +511,61 @@ a { text-decoration: none; color: inherit; transition: .2s; }
 .reveal--6.is-visible { transition-delay: .4s; }
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
+}
+.reveal--left { transform: translateX(-28px); }
+.reveal--left.is-visible { transform: translateX(0); }
+.reveal--right { transform: translateX(28px); }
+.reveal--right.is-visible { transform: translateX(0); }
+.reveal--scale { transform: scale(.92); }
+.reveal--scale.is-visible { transform: scale(1); }
+
+/*** Asistente flotante (JS puro, sin API) ***/
+.ms-assistant { position: fixed; right: 22px; bottom: 22px; z-index: 1000; }
+.ms-assistant__toggle {
+    position: relative;
+    width: 58px; height: 58px; border-radius: 50%; border: none;
+    background: var(--brand); color: #fff; font-size: 1.4rem;
+    box-shadow: 0 14px 30px -10px rgba(10,42,82,.5);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform .2s ease, background .2s ease;
+}
+.ms-assistant__toggle:hover { transform: scale(1.06); background: var(--ink); }
+.ms-assistant__toggle.is-open i::before { content: "\f00d"; }
+.ms-assistant__ping {
+    position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--green); border: 2px solid #fff;
+    animation: assistantPing 2.4s ease-in-out infinite;
+}
+@keyframes assistantPing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+.ms-assistant__panel {
+    position: absolute; right: 0; bottom: 74px;
+    width: min(340px, calc(100vw - 44px)); height: min(440px, 70vh);
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(10,42,82,.4);
+    display: flex; flex-direction: column;
+    animation: assistantPanelIn .25s ease;
+}
+@keyframes assistantPanelIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.ms-assistant__header {
+    background: var(--ink); color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.ms-assistant__header-title { font-weight: 700; font-size: .92rem; display: flex; align-items: center; gap: 8px; }
+.ms-assistant__header-title i { color: var(--accent); }
+.ms-assistant__header button { background: none; border: none; color: rgba(255,255,255,.75); font-size: 1rem; cursor: pointer; }
+.ms-assistant__header button:hover { color: #fff; }
+.ms-assistant__body { flex: 1; overflow-y: auto; padding: 16px; background: var(--paper-alt); }
+.ms-assistant__bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: .88rem; line-height: 1.4; margin-bottom: 10px; }
+.ms-assistant__bubble--bot { background: #fff; border: 1px solid var(--line); color: var(--text); border-bottom-left-radius: 4px; }
+.ms-assistant__bubble--user { background: var(--brand); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+.ms-assistant__options { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: #fff; }
+.ms-assistant__option {
+    border: 1px solid var(--brand); color: var(--brand); background: #fff;
+    border-radius: 999px; padding: 7px 14px; font-size: .8rem; font-weight: 600;
+    cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.ms-assistant__option:hover { background: var(--brand); color: #fff; }
+@media (max-width: 480px) {
+    .ms-assistant { right: 14px; bottom: 14px; }
+    .ms-assistant__panel { right: -8px; }
 }
